@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STRYX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body { margin: 0; padding: 0; overflow: hidden; background: #000000; color: white; font-family: sans-serif; }
+      canvas { display: block; }
+      #root { width: 100vw; height: 100vh; background: #000000; }
+
+      @keyframes unlock-flash {
+        0% { filter: brightness(1) contrast(1); }
+        30% { filter: brightness(2.5) contrast(1.2); box-shadow: 0 0 60px rgba(249, 115, 22, 1); }
+        100% { filter: brightness(1) contrast(1); }
+      }
+      .animate-unlock {
+        animation: unlock-flash 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      }
+
+      @keyframes banner-in {
+        0% { transform: scaleX(0); opacity: 0; }
+        100% { transform: scaleX(1); opacity: 1; }
+      }
+      @keyframes banner-out {
+        0% { transform: scaleX(1); opacity: 1; }
+        100% { transform: scaleX(0); opacity: 0; }
+      }
+      .animate-banner-in {
+        animation: banner-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      .animate-banner-out {
+        animation: banner-out 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@react-three/drei": "https://esm.sh/@react-three/drei@^10.7.7",
+    "@react-three/fiber": "https://esm.sh/@react-three/fiber@^9.5.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "three": "https://esm.sh/three@^0.182.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "chess.js": "https://esm.sh/chess.js@^1.4.0",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@^2.48.1"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
